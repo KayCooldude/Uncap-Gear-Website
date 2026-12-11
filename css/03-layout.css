@@ -1,0 +1,200 @@
+/* ==========================================================
+   03 LAYOUT  -  announcement bar, header, menu, section wrappers, footer
+   ========================================================== */
+.ann {
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 500;
+  padding: 7px 0;
+}
+
+.ann div {
+  display: inline-block;
+  animation: slide 40s linear infinite;
+}
+
+header {
+  position: sticky;
+  top: calc(8px + env(safe-area-inset-top,0px));
+  z-index: 20;
+  background: var(--lime);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px;
+  gap: 16px;
+  margin: 0 16px;
+  border-radius: 99px;
+  animation: drop .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 26px var(--font);
+  letter-spacing: -.02em;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.logo svg {
+  width: 24px;
+  height: 28px;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-weight: 500;
+  color: var(--black);
+  transition: background .25s,color .25s;
+}
+
+nav a:hover,
+nav a.on {
+  background: var(--black);
+  color: var(--lime);
+}
+
+nav .q span {
+  background: var(--black);
+  color: #fff;
+  border-radius: 99px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  font-size: 13px;
+}
+
+nav .q:hover span,
+nav .q.on span {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.page {
+  display: block;
+}
+
+.wrap {
+  padding: 48px 5vw;
+  margin: 12px 16px;
+  background: var(--grey-100);
+  border-radius: 28px;
+}
+
+.sec-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.sec-h h2 {
+  font-size: clamp(30px,4.6vw,52px);
+}
+
+.sec-h p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--black);
+  color: #cfcfcf;
+  padding: 28px 5vw;
+  text-align: center;
+  margin: 12px 16px 16px;
+  border-radius: 28px;
+}
+
+.burger {
+  display: none;
+  background: var(--black);
+  border: 0;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.burger span {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 2px;
+  background: var(--lime);
+  border-radius: 2px;
+  transition: transform .3s,opacity .2s,top .3s;
+}
+
+.burger span:nth-child(1) {
+  top: 14px;
+}
+
+.burger span:nth-child(2) {
+  top: 20px;
+}
+
+.burger span:nth-child(3) {
+  top: 26px;
+}
+
+header.open .burger span:nth-child(1) {
+  top: 20px;
+  transform: rotate(45deg);
+}
+
+header.open .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+header.open .burger span:nth-child(3) {
+  top: 20px;
+  transform: rotate(-45deg);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--black);
+  border-radius: 99px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .25s,color .25s;
+}
+
+.back:hover {
+  background: var(--black);
+  color: var(--lime);
+}
+
+/* ---------- Logo picture (assets/images/logo.png). The text logo shows if the file is missing ---------- */
+.logo-img {
+  height: var(--logo-height);
+  width: auto;
+  display: block;
+}
+
+.logo-fallback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo:has(.logo-img) .logo-fallback {
+  display: none;
+}

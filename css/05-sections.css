@@ -1,0 +1,550 @@
+/* ==========================================================
+   05 SECTIONS  -  hero, most hired, categories, catalogue, quotation, contact, product modal
+   ========================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  margin: 12px 16px 0;
+  border-radius: 28px;
+  background-color: var(--grey-200);
+  background-image: linear-gradient(#fffa 2px,transparent 2px),linear-gradient(90deg,#fffa 2px,transparent 2px);
+  background-size: 64px 64px;
+  padding: 56px 5vw 0;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+  animation: grid 30s linear infinite;
+}
+
+.hero .in {
+  max-width: none;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.tile {
+  width: var(--hero-tile);
+  height: var(--hero-tile);
+  margin: 0 auto 18px;
+  background: var(--lime);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+  animation: pop .9s .1s cubic-bezier(.2,.8,.2,1) both,float 5s 1.2s ease-in-out infinite;
+}
+
+.tile svg {
+  width: 60%;
+}
+
+.rp {
+  position: absolute;
+  left: 50%;
+  top: calc(56px + var(--hero-tile) / 2);
+  width: var(--hero-tile);
+  height: var(--hero-tile);
+  margin: calc(var(--hero-tile) / -2) 0 0 calc(var(--hero-tile) / -2);
+  border: 3px solid var(--lime);
+  border-radius: 50%;
+  animation: ripple 4.5s ease-out infinite;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font: 700 clamp(19px,4.8vw,78px)/1.05 var(--font);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+.hero h1 span {
+  display: inline-block;
+  animation: fromL 1s .3s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero h1 span+span {
+  animation-name: fromR;
+  animation-delay: .45s;
+}
+
+.hero p {
+  margin: 18px auto 0;
+  max-width: 52ch;
+  font-size: 17px;
+  animation: rise .9s .7s both;
+}
+
+.hero .btns {
+  justify-content: center;
+  animation: rise .9s .85s both;
+}
+
+.marq {
+  background: var(--black);
+  color: var(--lime);
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 19px var(--font);
+  padding: 14px 0;
+  margin: 56px -5vw 0;
+}
+
+.marq div {
+  display: inline-block;
+  animation: slide 30s linear infinite;
+}
+
+/* ---------- Most hired ---------- */
+#most-hired .sec-h {
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- Hire by category (slider) ---------- */
+/* shop by category */
+.cats {
+  margin: 12px 16px;
+  border-radius: 28px;
+  padding: 80px 5vw;
+  background: linear-gradient(#b4e04b 0%,#78a81c 38%,#07140a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg,#ffffff38 1px,transparent 1px),linear-gradient(#ffffff38 1px,transparent 1px);
+  background-size: 33.33% 170px;
+}
+
+.cats::after {
+  content: "";
+  position: absolute;
+  right: -15%;
+  bottom: -40%;
+  width: 75%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(#3a3a3a,#050505 70%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.cbox {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px;
+}
+
+.cbox h2 {
+  text-align: center;
+  font: 500 clamp(26px,3.8vw,40px)/1.1 var(--font);
+  letter-spacing: -.04em;
+  margin-bottom: 24px;
+}
+
+.cslide {
+  position: relative;
+}
+
+.ctiles {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+}
+
+.ctiles::-webkit-scrollbar {
+  display: none;
+}
+
+.ctile {
+  flex: 0 0 calc((100% - 32px)/3);
+  scroll-snap-align: start;
+}
+
+.arw {
+  position: absolute;
+  top: calc(50% - 48px);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--black);
+  color: var(--lime);
+  font-size: 30px;
+  line-height: 1;
+  padding: 0 0 4px;
+  box-shadow: 0 6px 16px #0004;
+  transition: transform .2s,opacity .2s;
+}
+
+.arw.l {
+  left: -18px;
+}
+
+.arw.r {
+  right: -18px;
+}
+
+.arw:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.arw:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.ctile {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--black);
+}
+
+.timg {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--grey-200);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  transition: background .35s,transform .35s;
+}
+
+.timg svg {
+  width: 52%;
+  transition: transform .5s;
+}
+
+.ctile:hover .timg {
+  background: var(--lime);
+  transform: translateY(-4px);
+}
+
+.ctile:hover .timg svg {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.pill {
+  border: 1.5px solid var(--black);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 16px;
+  text-align: center;
+  transition: background .25s,color .25s;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+}
+
+.ctile:hover .pill {
+  background: var(--black);
+  color: var(--lime);
+}
+
+/* ---------- All gear: separate page opened from the header link ---------- */
+#gear {
+  display: none;
+}
+
+body.gearpage .page:not(#gear),
+body.gearpage footer {
+  display: none;
+}
+
+body.gearpage #gear {
+  display: block;
+  animation: pg .5s both;
+}
+
+body.gearpage #gear .wrap {
+  min-height: calc(100vh - 120px);
+}
+
+/* ---------- Quotation ---------- */
+.qgrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.mini {
+  width: 64px;
+  height: 64px;
+  background: var(--lime);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+}
+
+.mini svg {
+  width: 60%;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  margin-top: 6px;
+}
+
+.qty button {
+  background: none;
+  border: 0;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.qty span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.rm {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.sum div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.sum .t {
+  border-top: 2px solid var(--ink);
+  margin-top: 8px;
+  padding-top: 12px;
+  font: 600 26px var(--font);
+}
+
+/* ---------- Contact ---------- */
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* ---------- Product pop-up ---------- */
+.pdg {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.stage {
+  background: var(--lime);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 700px;
+  color: var(--black);
+}
+
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage .ill {
+  width: 52%;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.stage .ill svg,
+.stage .spin3 svg {
+  width: 100%;
+}
+
+.stage .spin3 {
+  width: 52%;
+  animation: turn 4s linear infinite;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--grey-100);
+  overflow-x: auto;
+}
+
+.thumbs button {
+  flex: 0 0 auto;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  padding: 7px 14px;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--black);
+}
+
+.thumbs button.on {
+  border-color: var(--black);
+  background: var(--lime);
+}
+
+.pinfo {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinfo h2 {
+  font: 500 32px/1.1 var(--font);
+}
+
+.pinfo p {
+  margin: 0;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.how {
+  grid-column: 1/-1;
+  padding: 24px 28px 30px;
+  border-top: 1px solid var(--line);
+  background: #f7f7f7;
+}
+
+.how h3 {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.how ol {
+  padding-left: 20px;
+  margin: 12px 0 20px;
+  display: grid;
+  gap: 6px;
+}
+
+/* ---------- Pictures: hero, category tiles, quotation thumbnails, pop-up ---------- */
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.timg {
+  overflow: hidden;
+}
+
+.timg img {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--img-fit);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ctile:hover .timg img {
+  transform: scale(1.06);
+}
+
+.mini {
+  overflow: hidden;
+}
+
+.mini:has(img) {
+  background: var(--grey-200);
+}
+
+.mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage img {
+  object-fit: var(--img-fit);
+}
+
+.stage:has(img) {
+  background: var(--grey-200);
+}
+
+.thumbs button:has(img) {
+  padding: 3px;
+}
+
+.thumbs button img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+/* category tiles: same hover as the product cards */
+.timg {
+  position: relative;
+}
+
+.ctile:hover .timg {
+  background: var(--grey-200);
+  transform: translateY(-4px);
+}
+
+.timg img {
+  position: absolute;
+  inset: 0;
+}
+
+.timg svg {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+}

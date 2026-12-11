@@ -1,0 +1,65 @@
+BROCHURE ITEMS, PRICES AND PICTURE FILES
+(prices are per day in rand and match the brochure; pictures are already in assets/images/products/)
+
+
+== Cameras ==
+Sony Alpha A7S III Mirrorless Camera                               R 2000  CAM             sony-alpha-a7s-iii-mirrorless-camera.jpg
+
+== Lenses ==
+Rokinon 85mm T1.5 Cine DSX Lens                                    R  400  LENS85          rokinon-85mm-t1-5-cine-dsx-lens.jpg
+Rokinon 24mm T1.5 Cine DSX Lens                                    R  400  LENS24          rokinon-24mm-t1-5-cine-dsx-lens.jpg
+Tamron 28-75mm f/2.8 Di III VXD G2                                 R  400  LENS            tamron-28-75mm-f-2-8-di-iii-vxd-g2.jpg
+
+== Lighting ==
+Godox 30W LED P260C                                                R  360  LEDP260         godox-30w-led-p260c.jpg
+Godox-Litemons-LE300Bi-3a                                          R  950  LED300W         godox-litemons-le300bi-3a.jpg
+Godox FL150S Flexible LED Light (60×60cm) with softbox             R  600  LIGHTMAT        godox-fl150s-flexible-led-light-60-60cm-with-softbox.jpg
+
+== Photography & Flash ==
+Godox V1Mid S Round Head TTL Camera Flash for Sony                 R  200  FLASH           godox-v1mid-s-round-head-ttl-camera-flash-for-sony.jpg
+Godox XProII-S 2.4GHz TTL Wireless Flash Trigger (for Sony)        R  130  TRIGGER         godox-xproii-s-2-4ghz-ttl-wireless-flash-trigger-for-sony.jpg
+Godox S3 Speedlight Flash Bracket (Bowens Mount)                   R  150  FLASHBRKT       godox-s3-speedlight-flash-bracket-bowens-mount.jpg
+Godox QR-P90T Parabolic Softbox 90cm Quick Release                 R  120  SOFTBOX90       godox-qr-p90t-parabolic-softbox-90cm-quick-release.jpg
+Grid for QR-P90T                                                   R   50  HONEYCOMB       grid-for-qr-p90t.jpg
+Collapsible Silicon Diffuser Dome for Round Head Flash             R  100  DIFFUSER        collapsible-silicon-diffuser-dome-for-round-head-flash.jpg
+
+== Sound & Audio ==
+Wireless Microphone System: Headset & Lavalier                     R  150  WIRELESS PA MIC wireless-microphone-system-headset-lavalier.jpg
+RODE Wireless GO II Dual Channel Wireless Microphone               R  400  RADEMIC         rode-wireless-go-ii-dual-channel-wireless-microphone.jpg
+Handheld Wireless Microphone Stand (compatible with wireless mic)  R   80  -               handheld-wireless-microphone-stand-compatible-with-wireless-mic.jpg
+Walkie Talkie 2 Way Radio                                          R  100  2WAY            walkie-talkie-2-way-radio.jpg
+
+== Monitors & Video ==
+Godox GM55 5.5" 4K Touchscreen On-Camera Monitor                   R  375  MONITOR         godox-gm55-5-5-4k-touchscreen-on-camera-monitor.jpg
+Viltrox DC-A1 7inch Monitor                                        R  650  MONITOR7inch    viltrox-dc-a1-7inch-monitor.jpg
+Hisense 43A6K 43-inch (108 cm) 4K UHD Direct LED Smart TV          R  400  TV              hisense-43a6k-43-inch-108-cm-4k-uhd-direct-led-smart-tv.jpg
+Director's Cage for 4"-7" LCD Camera Monitors                      R  300  DirCage         director-s-cage-for-4-7-lcd-camera-monitors.jpg
+
+== Camera Support & Stabilisation ==
+DJI Ronin RS4                                                      R 1250  GIMBAL          dji-ronin-rs4.jpg
+Adjustable Sling Handle Grip for DJI RS Series                     R  100  RNNHNDL         adjustable-sling-handle-grip-for-dji-rs-series.jpg
+Side Handle                                                        R  120  SIDEHANDLE      side-handle.jpg
+
+== Stands, Grip & Rigging ==
+Speaker Stands (Pair)                                              R   70  SPEAKERSTANDS   speaker-stands-pair.jpg
+Boom Arm Stand                                                     R  180  BOOMSTAND       boom-arm-stand.jpg
+Boom Pole                                                          R  150  BOOMPOLE        boom-pole.jpg
+Boom Pole Holder                                                   R  160  BMHLDR          boom-pole-holder.jpg
+C-Stand                                                            R   65  C-STAND         c-stand.jpg
+Light Stand                                                        R   40  LTSND           NO PICTURE YET -> add assets/images/products/light-stand.jpg
+Tripod                                                             R  350  TRIPOD          tripod.jpg
+
+== Power & Batteries ==
+Mini V-Mount Battery at 99Wh and 6700mAh                           R  150  MiniV-Lock      mini-v-mount-battery-at-99wh-and-6700mah.jpg
+
+== Storage & Media ==
+Delkin Devices Black 160GB CFexpress Type A Cards                  R  200  cfexpress       delkin-devices-black-160gb-cfexpress-type-a-cards.jpg
+
+== Drones ==
+DJI Mavic Air Drone                                                R  700  DRONE           dji-mavic-air-drone.jpg
+
+== Cables & Extensions ==
+Mains Extension Cord (15Amp)                                       R   20  EXTENSION       mains-extension-cord-15amp.jpg
+
+Extra views: add <name>-2.jpg, <name>-3.jpg, <name>-4.jpg next to the main picture. 360 GIFs: assets/gifs/<name>.gif
+Category tile pictures: assets/images/categories/<category>.jpg

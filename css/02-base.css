@@ -1,0 +1,61 @@
+/* ==========================================================
+   02 BASE  -  reset, typography, focus
+   ========================================================== */
+
+/* Neue Haas Grotesk Display Medium (licensed font: put the files in assets/fonts/, see assets/fonts/README.txt).
+   The weight range makes every text weight use this one Medium file instead of a faked bold. */
+@font-face {
+  font-family: "Neue Haas Grotesk Display";
+  src: local("Neue Haas Grotesk Display Medium"), local("NeueHaasGroteskDisp-Medium"),
+       url("../assets/fonts/NeueHaasGroteskDisplay-Medium.woff2") format("woff2"),
+       url("../assets/fonts/NeueHaasGroteskDisplay-Medium.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+html {
+  scroll-padding-top: calc(84px + env(safe-area-inset-top,0px));
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15.5px/1.55 var(--font);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+  
+}
+
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sand);
+  outline-offset: 2px;
+}

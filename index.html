@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <title>Uncap Gear – Film & photo gear rental</title>
+    <link rel="stylesheet" href="css/01-variables.css" />
+    <link rel="stylesheet" href="css/02-base.css" />
+    <link rel="stylesheet" href="css/03-layout.css" />
+    <link rel="stylesheet" href="css/04-components.css" />
+    <link rel="stylesheet" href="css/05-sections.css" />
+    <link rel="stylesheet" href="css/06-animations.css" />
+    <link rel="stylesheet" href="css/07-responsive.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="ann"><div id="ann"></div></div>
+    <header>
+      <a class="logo" href="#home" aria-label="Uncap Gear home"
+        ><img
+          class="logo-img"
+          src="assets/Logos/UNCAP Gear -BLACK Logo1(Grid).png"
+          alt="Uncap Gear"
+          onerror="this.remove()"
+        /><span class="logo-fallback"
+          ><svg viewBox="0 0 26 30">
+            <path d="M0 0h26v14a13 16 0 0 1-26 0z" fill="currentColor" /></svg
+          >UNCAP</span
+        ></a
+      >
+      <button
+        class="burger"
+        id="burger"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav">
+        <a href="#home" data-p="home">Home</a>
+        <a href="#contact" data-p="contact">Contact</a>
+        <a href="#gear" data-p="gear">Rental catalogue</a>
+        <a href="#quotation" data-p="quotation" class="q"
+          >Quotation<span id="badge">0</span></a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="page" id="home">
+        <div class="hero">
+          <i class="rp"></i><i class="rp" style="animation-delay: 1.5s"></i
+          ><i class="rp" style="animation-delay: 3s"></i>
+          <div class="in">
+            <div class="tile">
+              <img
+                src="assets/gifs/hero-gear.gif"
+                data-cat="Camera"
+                alt="Camera, lens and light"
+              />
+            </div>
+            <h1><span>Rent the gear.</span> <span>Get the shot.</span></h1>
+            <p>
+              Cameras, lenses, lighting and sound for film and photo shoots.
+              Build a quotation, pick your dates, and collect.
+            </p>
+            <div class="btns">
+              <a class="btn" href="#catalogue">Browse the catalogue</a
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="most-hired">
+        <div class="wrap">
+          <div class="sec-h">
+            <div>
+              <h2>Most hired</h2>
+              <p>Our busiest kit, ranked by bookings.</p>
+            </div>
+          </div>
+          <div class="grid" id="hiredGrid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="categories">
+        <div class="cats">
+          <div class="cbox">
+            <h2>Hire by Category</h2>
+            <div class="cslide">
+              <button class="arw l" id="cPrev" aria-label="Previous categories">
+                &#8249;
+              </button>
+              <div class="ctiles" id="catTiles"></div>
+              <button class="arw r" id="cNext" aria-label="Next categories">
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="catalogue">
+        <div class="wrap">
+          <div class="sec-h">
+            <div>
+              <h2>Rental catalogue</h2>
+              <p>
+                Filter by category. Select a product to see its views and how to
+                use it.
+              </p>
+            </div>
+          </div>
+          <div
+            class="filters"
+            id="filters"
+            role="group"
+            aria-label="Filter by category"
+          ></div>
+          <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Search gear"
+            aria-label="Search gear"
+          />
+          <div class="grid" id="catGrid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="gear">
+        <div class="wrap">
+          <a class="back" href="#home">&larr; Back to home</a>
+          <div class="sec-h">
+            <div>
+              <h2>All gear</h2>
+              <p>
+                Everything we hire, in one place. Filter by category or search.
+              </p>
+            </div>
+          </div>
+          <div
+            class="filters"
+            id="gearFilters"
+            role="group"
+            aria-label="Filter by category"
+          ></div>
+          <input
+            class="search"
+            id="gearSearch"
+            type="search"
+            placeholder="Search gear"
+            aria-label="Search gear"
+          />
+          <div class="grid" id="gearGrid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="quotation">
+        <div class="wrap">
+          <div class="sec-h">
+            <div>
+              <h2>Your quotation</h2>
+              <p>Review your gear, set your dates, and get your total.</p>
+            </div>
+          </div>
+          <div class="qgrid">
+            <div class="panel" id="qItems"></div>
+            <div class="panel">
+              <h3>Rental details</h3>
+              <div class="two">
+                <div>
+                  <label for="start">Collection date</label
+                  ><input type="date" id="start" />
+                </div>
+                <div>
+                  <label for="days">Number of days</label
+                  ><input type="number" id="days" min="1" max="90" value="1" />
+                </div>
+              </div>
+              <label for="end">Drop-off date</label
+              ><input type="date" id="end" />
+              <div class="two">
+                <div>
+                  <label for="cm">Collection</label
+                  ><select id="cm">
+                    <option value="0">Collect in store (free)</option>
+                    <option value="250">We deliver (+R250)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="dm">Return</label
+                  ><select id="dm">
+                    <option value="0">Drop off in store (free)</option>
+                    <option value="250">We collect (+R250)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="sum" style="margin-top: 20px" id="sum"></div>
+              <h3 style="margin-top: 24px">Your details</h3>
+              <label for="cn">Full name</label
+              ><input id="cn" autocomplete="name" />
+              <div class="two">
+                <div>
+                  <label for="ce">Email</label
+                  ><input id="ce" type="email" autocomplete="email" />
+                </div>
+                <div>
+                  <label for="cp">Phone</label
+                  ><input id="cp" type="tel" autocomplete="tel" />
+                </div>
+              </div>
+              <label for="cx">Notes (optional)</label
+              ><textarea
+                id="cx"
+                rows="2"
+                placeholder="Shoot location, special requests"
+              ></textarea>
+              <p class="note">
+                We create a PDF of your quotation and send it to Uncap Gear.
+              </p>
+              <div class="err" id="err" role="alert"></div>
+              <div class="ok" id="ok" role="status"></div>
+              <button class="btn" style="width: 100%; border: 0" id="send">
+                Send quotation to Uncap Gear
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="contact">
+        <div class="wrap">
+          <div class="sec-h">
+            <div>
+              <h2>Contact</h2>
+              <p>Questions about kit or availability? Send us a message.</p>
+            </div>
+          </div>
+          <div class="cgrid">
+            <div class="panel">
+              <h3>Uncap Gear</h3>
+              <p>
+                Collection and drop-off are by appointment only.
+              </p>
+              <p>gear@uncapgroup.com<br />www.uncapgear.com<br />+27 82 123 4567</p>
+            </div>
+            <form class="panel" id="cf">
+              <label for="n">Name</label><input id="n" required />
+              <label for="e">Email</label><input id="e" type="email" required />
+              <label for="m">Message</label
+              ><textarea id="m" rows="5" required></textarea>
+              <button class="btn" style="margin-top: 16px; border: 0">
+                Send message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © Uncap Gear. All rental prices are per day and exclude VAT.
+    </footer>
+
+    <dialog id="dlg"><div id="pd"></div></dialog>
+    <div id="toast" role="status"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data/categories.js"></script>
+    <script src="js/data/products.js"></script>
+    <script src="js/data/icons.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/features/catalogue.js"></script>
+    <script src="js/features/home.js"></script>
+    <script src="js/features/quotation.js"></script>
+    <script src="js/features/quotation-send.js"></script>
+    <script src="js/features/product-modal.js"></script>
+    <script src="js/features/contact.js"></script>
+    <script src="js/ui/animations.js"></script>
+    <script src="js/ui/navigation.js"></script>
+    <script src="js/ui/events.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
